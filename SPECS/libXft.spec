@@ -1,7 +1,7 @@
 Summary: X.Org X11 libXft runtime library
 Name: libXft
-Version: 2.3.2
-Release: 10%{?dist}
+Version: 2.3.3
+Release: 1%{?dist}
 License: MIT
 Group: System Environment/Libraries
 URL: http://www.x.org
@@ -48,21 +48,21 @@ rm -f $RPM_BUILD_ROOT%{_libdir}/*.la
 %ldconfig_postun
 
 %files
-%doc AUTHORS COPYING README ChangeLog
+%doc AUTHORS COPYING README.md ChangeLog
 %{_libdir}/libXft.so.2*
 
 %files devel
-#%{_bindir}/xft-config
 %dir %{_includedir}/X11/Xft
 %{_includedir}/X11/Xft/Xft.h
 %{_includedir}/X11/Xft/XftCompat.h
 %{_libdir}/libXft.so
 %{_libdir}/pkgconfig/xft.pc
-#%{_mandir}/man1/xft-config.1.gz
-#%dir %{_mandir}/man3x
 %{_mandir}/man3/Xft.3*
 
 %changelog
+* Wed Jun 03 2020 Benjamin Tissoires <benjamin.tissoires@redhat.com> - 2.3.3-1
+- libXft 2.3.3
+
 * Thu Jul 05 2018 Adam Jackson <ajax@redhat.com> - 2.3.2-10
 - Drop useless %%defattr
 
